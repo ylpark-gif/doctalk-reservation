@@ -1,0 +1,218 @@
+@import "doctalk-design-system/styles.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+
+  --text-xxs:   10px;  --text-xxs--line-height:   1.36;  --text-xxs--line-height-none:  1.28;
+  --text-xs:    12px;  --text-xs--line-height:    1.44;  --text-xs--line-height-none:   1.20;
+  --text-sm:    14px;  --text-sm--line-height:    1.44;  --text-sm--line-height-none:   1.12;
+  --text-base:  16px;  --text-base--line-height:  1.48;  --text-base--line-height-none: 1.20;
+  --text-lg:    18px;  --text-lg--line-height:    1.44;  --text-lg--line-height-none:   1.20;
+  --text-xl:    20px;  --text-xl--line-height:    1.4;   --text-xl--line-height-none:   1.20;
+  --text-2xl:   24px;  --text-2xl--line-height:   1.36;  --text-2xl--line-height-none:  1.20;
+  --text-3xl:   28px;  --text-3xl--line-height:   1.36;  --text-3xl--line-height-none:  1.20;
+
+  --color-background:                 var(--background);
+  --color-background-secondary:       var(--background-secondary);
+  --color-foreground:                 var(--foreground);
+  --color-popover:                    var(--popover);
+  --color-popover-foreground:         var(--popover-foreground);
+  --color-primary:                    var(--primary);
+  --color-primary-foreground:         var(--primary-foreground);
+  --color-muted:                      var(--muted);
+  --color-muted-secondary:            var(--muted-secondary);
+  --color-muted-foreground:           var(--muted-foreground);
+  --color-accent:                     var(--accent);
+  --color-accent-secondary:           var(--accent-secondary);
+  --color-accent-foreground:          var(--accent-foreground);
+  --color-destructive:                var(--destructive);
+  --color-destructive-foreground:     var(--destructive-foreground);
+  --color-warning:                    var(--warning);
+  --color-warning-foreground:         var(--warning-foreground);
+  --color-neutral:                    var(--neutral);
+  --color-neutral-foreground:         var(--neutral-foreground);
+  --color-neutral-muted:              var(--neutral-muted);
+  --color-primary-muted:              var(--primary-muted);
+  --color-warning-muted:              var(--warning-muted);
+  --color-destructive-muted:          var(--destructive-muted);
+  --color-border:                     var(--border);
+  --color-input:                      var(--input);
+  --color-ring:                       var(--ring);
+
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --shadow-2xs: 0 1px 2px 0 var(--shadow-2xs-color);
+  --shadow-xs:  0 1px 2px 0 var(--shadow-xs-color);
+  --shadow-sm:  0 1px 4px -1px var(--shadow-sm-color), 0 1px 2px -1px var(--shadow-sm-color);
+  --shadow:     0 2px 4px -2px var(--shadow-color), 0 1px 2px -1px var(--shadow-color);
+  --shadow-md:  0 4px 6px -1px var(--shadow-md-color), 0 2px 4px -2px var(--shadow-md-color);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up:   accordion-up 0.2s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to   { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to   { height: 0; }
+}
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+
+  --gray-50:  #F9F9FA;
+  --gray-100: #F3F5F6;
+  --gray-150: #EEEFF1;
+  --gray-200: #E8EAED;
+  --gray-300: #CED0D3;
+  --gray-400: #999CA0;
+  --gray-500: #6A6E72;
+  --gray-600: #4D5155;
+  --gray-700: #3B3E41;
+  --gray-800: #25272A;
+  --gray-900: #161719;
+  --gray-950: #060709;
+
+  --red-100: #fee2e2;
+  --red-500: #ef4444;
+
+  --orange-100: #ffedd5;
+  --orange-500: #f97316;
+
+  --emerald-100: #d2fbe8;
+  --emerald-500: #00c48c;
+  --emerald-900: #00513b;
+
+  --background:              var(--white);
+  --background-secondary:    var(--gray-50);
+  --foreground:              var(--gray-950);
+  --popover:                 var(--white);
+  --popover-foreground:      var(--gray-950);
+  --primary:                 var(--emerald-500);
+  --primary-foreground:      var(--gray-50);
+  --muted:                   var(--gray-100);
+  --muted-secondary:         var(--gray-150);
+  --muted-foreground:        var(--gray-500);
+  --accent:                  var(--gray-100);
+  --accent-secondary:        var(--gray-150);
+  --accent-foreground:       var(--gray-900);
+  --destructive:             var(--red-500);
+  --destructive-foreground:  var(--gray-50);
+  --warning:                 var(--orange-500);
+  --warning-foreground:      var(--gray-50);
+  --neutral:                 var(--gray-600);
+  --neutral-foreground:      var(--gray-50);
+  --primary-muted:           var(--emerald-100);
+  --neutral-muted:           var(--gray-100);
+  --warning-muted:           var(--orange-100);
+  --destructive-muted:       var(--red-100);
+  --border:                  var(--gray-200);
+  --input:                   var(--gray-200);
+  --ring:                    var(--gray-400);
+  --radius: 0.5rem;
+
+  --shadow-2xs-color:  color-mix(in srgb, var(--black) 5%, transparent);
+  --shadow-xs-color:   color-mix(in srgb, var(--black) 5%, transparent);
+  --shadow-sm-color:   color-mix(in srgb, var(--black) 5%, transparent);
+  --shadow-color:      color-mix(in srgb, var(--black) 5%, transparent);
+  --shadow-md-color:   color-mix(in srgb, var(--black) 5%, transparent);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+    margin: 0;
+  }
+}
+
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: var(--icon-size, inherit);
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+@utility typo-body-01-normal-regular {
+  font-size: var(--text-base); line-height: 1.48; font-weight: 400;
+}
+@utility typo-body-01-normal-medium {
+  font-size: var(--text-base); line-height: 1.48; font-weight: 500;
+}
+@utility typo-body-01-normal-semibold {
+  font-size: var(--text-base); line-height: 1.48; font-weight: 600;
+}
+@utility typo-body-01-compact-regular {
+  font-size: var(--text-base); line-height: 1.20; font-weight: 400;
+}
+@utility typo-body-01-compact-medium {
+  font-size: var(--text-base); line-height: 1.20; font-weight: 500;
+}
+@utility typo-body-01-compact-semibold {
+  font-size: var(--text-base); line-height: 1.20; font-weight: 600;
+}
+@utility typo-label-01-normal-regular {
+  font-size: var(--text-sm); line-height: 1.44; font-weight: 400;
+}
+@utility typo-label-01-normal-medium {
+  font-size: var(--text-sm); line-height: 1.44; font-weight: 500;
+}
+@utility typo-label-01-normal-semibold {
+  font-size: var(--text-sm); line-height: 1.44; font-weight: 600;
+}
+@utility typo-label-01-compact-regular {
+  font-size: var(--text-sm); line-height: 1.12; font-weight: 400;
+}
+@utility typo-label-01-compact-medium {
+  font-size: var(--text-sm); line-height: 1.12; font-weight: 500;
+}
+@utility typo-label-01-compact-semibold {
+  font-size: var(--text-sm); line-height: 1.12; font-weight: 600;
+}
+@utility typo-caption-01-normal-regular {
+  font-size: var(--text-xs); line-height: 1.44; font-weight: 400;
+}
+@utility typo-caption-01-normal-medium {
+  font-size: var(--text-xs); line-height: 1.44; font-weight: 500;
+}
+@utility typo-caption-01-compact-medium {
+  font-size: var(--text-xs); line-height: 1.20; font-weight: 500;
+}
+@utility typo-caption-01-compact-semibold {
+  font-size: var(--text-xs); line-height: 1.20; font-weight: 600;
+}
+@utility typo-title-01-normal-semibold {
+  font-size: var(--text-xl); line-height: 1.4; font-weight: 600;
+}
+@utility typo-title-02-normal-semibold {
+  font-size: var(--text-lg); line-height: 1.44; font-weight: 600;
+}
+@utility typo-heading-02-normal-semibold {
+  font-size: var(--text-2xl); line-height: 1.36; font-weight: 600;
+}
